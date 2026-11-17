@@ -130,11 +130,10 @@ def _init_metadata():
     global meta_city, tier_info, city_continents, d_dw_lc
     # Source: v3 cell 2 (metadata only; online geocoding removed).
     meta_city = pd.DataFrame([
-        # Alpha++ (global command centers)
+        # tier = class in the GaWC 2024 classification (The World According to GaWC 2024,
+        # https://gawc.lboro.ac.uk/wp-content/uploads/2024/09/WATG24.csv); "Not ranked" = not listed in GaWC 2024.
         ("London", "Alpha++", "Europe", "United Kingdom", "Global financial, political, and cultural hub"),
         ("New York", "Alpha++", "Americas", "USA", "Global financial, political, and cultural hub"),
-
-        # Alpha+ (top-tier global hubs)
         ("Tokyo", "Alpha+", "Asia", "Japan", "Major economic, cultural, and technological hub"),
         ("Paris", "Alpha+", "Europe", "France", "Major cultural, political, and economic center"),
         ("Singapore", "Alpha+", "Asia", "Singapore", "Global finance, transport, and trade hub"),
@@ -142,93 +141,78 @@ def _init_metadata():
         ("Shanghai", "Alpha+", "Asia", "China", "Major economic and financial center"),
         ("Beijing", "Alpha+", "Asia", "China", "Political and cultural capital"),
         ("Dubai", "Alpha+", "Middle East", "UAE", "Business and tourism hub"),
-
-        # Alpha - Americas
         ("Los Angeles", "Alpha", "Americas", "USA", "Entertainment and economic center"),
         ("Chicago", "Alpha", "Americas", "USA", "Financial and industrial hub"),
         ("Toronto", "Alpha", "Americas", "Canada", "Economic and cultural hub"),
         ("Mexico City", "Alpha", "Americas", "Mexico", "Political, economic, and cultural center"),
         ("Sao Paulo", "Alpha", "Americas", "Brazil", "Major economic center"),
-
-        # Alpha - Europe
         ("Madrid", "Alpha", "Europe", "Spain", "Political and cultural center"),
         ("Milan", "Alpha", "Europe", "Italy", "Fashion and financial hub"),
         ("Frankfurt", "Alpha", "Europe", "Germany", "Financial and transport hub"),
         ("Amsterdam", "Alpha", "Europe", "Netherlands", "Financial, transport, and cultural hub"),
-
-        # Alpha - Asia-Pacific
         ("Seoul", "Alpha", "Asia", "South Korea", "Economic, technological, and cultural hub"),
-        ("Sydney", "Alpha", "Oceania", "Australia", "Economic and cultural center"),
+        ("Sydney", "Alpha+", "Oceania", "Australia", "Economic and cultural center"),
         ("Mumbai", "Alpha", "Asia", "India", "Financial and commercial center"),
         ("Istanbul", "Alpha", "Europe", "Turkey", "Economic, cultural, and historical hub"),
-
-        # Beta+ (strong regional/global connectors)
-        ("Bangkok", "Beta+", "Asia", "Thailand", "Regional economic and transport hub"),
-        ("Jakarta", "Beta+", "Asia", "Indonesia", "Economic and political center"),
-        ("Kuala Lumpur", "Beta+", "Asia", "Malaysia", "Economic and cultural center"),
-        ("Manila", "Beta+", "Asia", "Philippines", "Political and economic hub"),
-        ("Buenos Aires", "Beta+", "Americas", "Argentina", "Cultural and economic hub"),
-        ("Santiago", "Beta+", "Americas", "Chile", "Economic and political center"),
+        ("Bangkok", "Alpha", "Asia", "Thailand", "Regional economic and transport hub"),
+        ("Jakarta", "Alpha", "Asia", "Indonesia", "Economic and political center"),
+        ("Kuala Lumpur", "Alpha", "Asia", "Malaysia", "Economic and cultural center"),
+        ("Manila", "Beta", "Asia", "Philippines", "Political and economic hub"),
+        ("Buenos Aires", "Alpha-", "Americas", "Argentina", "Cultural and economic hub"),
+        ("Santiago", "Alpha-", "Americas", "Chile", "Economic and political center"),
         ("Lima", "Beta+", "Americas", "Peru", "Economic and political hub"),
         ("Bogota", "Beta+", "Americas", "Colombia", "Political and economic center"),
-        ("Johannesburg", "Beta+", "Africa", "South Africa", "Economic and industrial hub"),
-        ("Cairo", "Beta+", "Africa", "Egypt", "Political and cultural center"),
-        ("Nairobi", "Beta+", "Africa", "Kenya", "Economic and transport hub"),
-        ("Tel Aviv", "Beta+", "Middle East", "Israel", "Economic and tech hub"),
-        ("Vienna", "Beta+", "Europe", "Austria", "Cultural and political center"),
-        ("Brussels", "Beta+", "Europe", "Belgium", "Political and administrative hub"),
-        ("Zurich", "Beta+", "Europe", "Switzerland", "Financial hub"),
-        ("Stockholm", "Beta+", "Europe", "Sweden", "Political and economic center"),
-        ("Copenhagen", "Beta+", "Europe", "Denmark", "Economic and cultural hub"),
-        ("Dublin", "Beta+", "Europe", "Ireland", "Economic and tech hub"),
-
-        # Beta (important regional hubs)
+        ("Johannesburg", "Alpha-", "Africa", "South Africa", "Economic and industrial hub"),
+        ("Cairo", "Beta", "Africa", "Egypt", "Political and cultural center"),
+        ("Nairobi", "Beta", "Africa", "Kenya", "Economic and transport hub"),
+        ("Tel Aviv", "Beta", "Middle East", "Israel", "Economic and tech hub"),
+        ("Vienna", "Alpha-", "Europe", "Austria", "Cultural and political center"),
+        ("Brussels", "Alpha-", "Europe", "Belgium", "Political and administrative hub"),
+        ("Zurich", "Alpha-", "Europe", "Switzerland", "Financial hub"),
+        ("Stockholm", "Alpha-", "Europe", "Sweden", "Political and economic center"),
+        ("Copenhagen", "Beta", "Europe", "Denmark", "Economic and cultural hub"),
+        ("Dublin", "Alpha-", "Europe", "Ireland", "Economic and tech hub"),
         ("Hanoi", "Beta", "Asia", "Vietnam", "Political and economic center"),
-        ("Ho Chi Minh City", "Beta", "Asia", "Vietnam", "Economic hub"),
-        ("Karachi", "Beta", "Asia", "Pakistan", "Economic and port hub"),
-        ("Dhaka", "Beta", "Asia", "Bangladesh", "Political and economic center"),
-        ("Colombo", "Beta", "Asia", "Sri Lanka", "Economic and administrative center"),
-        ("Riyadh", "Beta", "Middle East", "Saudi Arabia", "Political and economic center"),
-        ("Doha", "Beta", "Middle East", "Qatar", "Economic and administrative hub"),
-        ("Kuwait City", "Beta", "Middle East", "Kuwait", "Political and financial hub"),
-        ("Casablanca", "Beta", "Africa", "Morocco", "Economic and financial center"),
-        ("Accra", "Beta", "Africa", "Ghana", "Political and economic hub"),
-        ("Addis Ababa", "Beta", "Africa", "Ethiopia", "Political and diplomatic center"),
-        ("Kinshasa", "Beta", "Africa", "DR Congo", "Political and economic hub"),
-        ("Lagos", "Beta", "Africa", "Nigeria", "Economic and commercial hub"),
-        ("Warsaw", "Beta", "Europe", "Poland", "Political and economic center"),
-        ("Prague", "Beta", "Europe", "Czech Republic", "Cultural and political hub"),
-        ("Budapest", "Beta", "Europe", "Hungary", "Cultural and political hub"),
-        ("Athens", "Beta", "Europe", "Greece", "Cultural and political hub"),
-        ("Lisbon", "Beta", "Europe", "Portugal", "Cultural and economic center"),
-
-        # Gamma (emerging global cities)
-        ("Dar es Salaam", "Gamma", "Africa", "Tanzania", "Emerging economic hub"),
+        ("Ho Chi Minh City", "Beta+", "Asia", "Vietnam", "Economic hub"),
+        ("Karachi", "Beta-", "Asia", "Pakistan", "Economic and port hub"),
+        ("Dhaka", "Gamma+", "Asia", "Bangladesh", "Political and economic center"),
+        ("Colombo", "Gamma+", "Asia", "Sri Lanka", "Economic and administrative center"),
+        ("Riyadh", "Alpha-", "Middle East", "Saudi Arabia", "Political and economic center"),
+        ("Doha", "Beta+", "Middle East", "Qatar", "Economic and administrative hub"),
+        ("Kuwait City", "Gamma+", "Middle East", "Kuwait", "Political and financial hub"),
+        ("Casablanca", "Beta-", "Africa", "Morocco", "Economic and financial center"),
+        ("Accra", "Gamma-", "Africa", "Ghana", "Political and economic hub"),
+        ("Addis Ababa", "Not ranked", "Africa", "Ethiopia", "Political and diplomatic center"),
+        ("Kinshasa", "Not ranked", "Africa", "DR Congo", "Political and economic hub"),
+        ("Lagos", "Beta-", "Africa", "Nigeria", "Economic and commercial hub"),
+        ("Warsaw", "Alpha", "Europe", "Poland", "Political and economic center"),
+        ("Prague", "Beta+", "Europe", "Czech Republic", "Cultural and political hub"),
+        ("Budapest", "Beta+", "Europe", "Hungary", "Cultural and political hub"),
+        ("Athens", "Beta+", "Europe", "Greece", "Cultural and political hub"),
+        ("Lisbon", "Alpha-", "Europe", "Portugal", "Cultural and economic center"),
+        ("Dar es Salaam", "Gamma-", "Africa", "Tanzania", "Emerging economic hub"),
         ("Kampala", "Gamma", "Africa", "Uganda", "Emerging economic and political hub"),
-        ("Dakar", "Gamma", "Africa", "Senegal", "Emerging economic and cultural hub"),
+        ("Dakar", "High sufficiency", "Africa", "Senegal", "Emerging economic and cultural hub"),
         ("Phnom Penh", "Gamma", "Asia", "Cambodia", "Emerging economic and political hub"),
-        ("Yangon", "Gamma", "Asia", "Myanmar", "Emerging economic hub"),
-        ("Kathmandu", "Gamma", "Asia", "Nepal", "Emerging political and cultural hub"),
+        ("Yangon", "Sufficiency", "Asia", "Myanmar", "Emerging economic hub"),
+        ("Kathmandu", "Not ranked", "Asia", "Nepal", "Emerging political and cultural hub"),
         ("Quito", "Gamma", "Americas", "Ecuador", "Emerging economic and cultural hub"),
-        ("La Paz", "Gamma", "Americas", "Bolivia", "Emerging political hub"),
-        ("Montevideo", "Gamma", "Americas", "Uruguay", "Emerging political and economic hub"),
-
-        # Optional / niche
-        ("Reykjavik", "Optional", "Europe", "Iceland", "Subpolar city"),
-        ("Anchorage", "Optional", "Americas", "USA", "High latitude city"),
-        ("Perth", "Optional", "Oceania", "Australia", "Mediterranean/arid edge city"),
-        ("Vancouver", "Optional", "Americas", "Canada", "Temperate rainforest city"),
-        ("Phoenix", "Optional", "Americas", "USA", "Hot desert city"),
+        ("La Paz", "High sufficiency", "Americas", "Bolivia", "Emerging political hub"),
+        ("Montevideo", "Beta-", "Americas", "Uruguay", "Emerging political and economic hub"),
+        ("Reykjavik", "Not ranked", "Europe", "Iceland", "Subpolar city"),
+        ("Anchorage", "Not ranked", "Americas", "USA", "High latitude city"),
+        ("Perth", "Beta", "Oceania", "Australia", "Mediterranean/arid edge city"),
+        ("Vancouver", "Beta-", "Americas", "Canada", "Temperate rainforest city"),
+        ("Phoenix", "High sufficiency", "Americas", "USA", "Hot desert city"),
     ], columns=["city", "tier", "region", "country", "notes"]).set_index("city")
 
     tier_info = {
-        "Alpha++": "Global command centers: cities with worldwide influence in finance, politics, and culture.",
-        "Alpha+": "Top-tier global hubs: cities with strong global economic, cultural, or political influence.",
-        "Alpha": "Major global cities: significant economic and cultural centers with global connectivity.",
-        "Beta+": "Strong regional/global connectors: cities that connect regions and influence beyond their borders.",
-        "Beta": "Important regional hubs: key economic, political, or cultural centers within their region.",
-        "Gamma": "Emerging global cities: growing urban centers important for regional representation.",
-        "Optional": "Special/niche cities: included for specific geographic or climate diversity."
+        **dict.fromkeys(["Alpha++", "Alpha+", "Alpha", "Alpha-"], "GaWC 2024 Alpha level"),
+        **dict.fromkeys(["Beta+", "Beta", "Beta-"], "GaWC 2024 Beta level"),
+        **dict.fromkeys(["Gamma+", "Gamma", "Gamma-"], "GaWC 2024 Gamma level"),
+        **dict.fromkeys(["High sufficiency", "Sufficiency"], "GaWC 2024 Sufficiency level"),
+        "Not ranked": ("Not listed in GaWC 2024; added to extend coverage of sub-Saharan Africa and South Asia "
+                       "(Addis Ababa, Kinshasa, Kathmandu) and of subpolar and high-latitude climates (Reykjavik, Anchorage)."),
     }
 
     meta_city.loc['Istanbul', 'region'] = 'Europe'
@@ -246,6 +230,7 @@ def _init_metadata():
         7: 'bare',
         8: 'snow_and_ice'
     }
+
 
 
 # Source: v3 cell 5 (analysis input helpers only).
