@@ -18,7 +18,7 @@ The [Urban_FLUX folder](Urban_FLUX/) contains the extracted analysis script and 
 
 ### GB Crop Risk
 
-The GB Crop Risk study drives a flux-trained, monotone-constrained XGBoost GPP model with crop-associated satellite greenness and meteorology over Great Britain, links growing-season GPP with regional yield statistics for five crop groups, and runs designed drought, heatwave and compound stress tests. The [GB_Crop_Risk folder](GB_Crop_Risk/) contains the analysis notebook and the FLUXNET and GB input-processing scripts. UKCEH crop maps and data derived from them are not redistributed; see the study-specific README.
+The GB Crop Risk study drives a flux-trained, monotone-constrained XGBoost GPP model with crop-associated satellite greenness and meteorology over Great Britain, links growing-season GPP with regional yield statistics for five crop groups, and runs designed drought, heatwave and compound stress tests. The [GB_Crop_Risk folder](GB_Crop_Risk/) contains the analysis notebook and the FLUXNET and GB input-processing scripts. Supporting data are archived at [Zenodo, DOI: 10.5281/zenodo.24921845](https://doi.org/10.5281/zenodo.24921845); UKCEH crop maps and data derived from them are not redistributed (see the study-specific README).
 
 ## Using this repository
 

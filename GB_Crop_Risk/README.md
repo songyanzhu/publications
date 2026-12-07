@@ -18,7 +18,7 @@ The GPP model used here is a separately trained XGBoost model with monotone cons
 
 ## Data
 
-Archived data (Zenodo, DOI to be added) contain:
+Archived data ([Zenodo, DOI: 10.5281/zenodo.24921845](https://doi.org/10.5281/zenodo.24921845)) contain:
 - the FLUXNET-based training table;
 - the trained GPP model;
 - the official regional yield table;
